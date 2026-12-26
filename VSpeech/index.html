@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>VSpeech — Text-to-Speech &amp; Voice Conversion</title>
+    <meta
+      name="description"
+      content="Listen to VSpeech synthesize English and Korean in eight voices. Switch speakers mid-sentence to compare voice conversions."
+    />
+    <meta property="og:title" content="VSpeech · Text-to-Speech and Voice Conversion" />
+    <meta
+      property="og:description"
+      content="Hear eight voices in English and Korean, then compare the same recording in different voices."
+    />
+    <meta name="theme-color" content="#0c1018" />
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script defer src="assets/samples.js"></script>
+    <script defer src="assets/player.js"></script>
+  </head>
+  <body id="top">
+    <nav class="wrap" aria-label="VSpeech">
+      <a class="brand" href="#top"
+        ><svg aria-hidden="true" width="33" height="28" viewBox="63 50 68 57">
+          <rect x="64" y="68.5" width="5.4" height="17" rx="2.7" fill="#75f1d4" stroke="none" />
+          <rect x="71.5" y="61" width="5.4" height="32" rx="2.7" fill="#75f1d4" stroke="none" />
+          <rect x="79" y="53" width="5.4" height="48" rx="2.7" fill="#75f1d4" stroke="none" />
+          <rect x="86.5" y="70" width="5.4" height="32" rx="2.7" fill="#75f1d4" stroke="none" />
+          <rect x="94" y="87" width="5.4" height="16" rx="2.7" fill="#75f1d4" stroke="none" />
+          <rect x="101.5" y="70" width="5.4" height="32" rx="2.7" fill="#ffb181" stroke="none" />
+          <rect x="109" y="53" width="5.4" height="48" rx="2.7" fill="#ffb181" stroke="none" />
+          <rect x="116.5" y="61" width="5.4" height="32" rx="2.7" fill="#ffb181" stroke="none" />
+          <rect x="124" y="68.5" width="5.4" height="17" rx="2.7" fill="#ffb181" stroke="none" /></svg
+        >VSpeech</a
+      ><a href="#tts" data-l="음성 합성|TTS"></a><a href="#vc" data-l="음성 변환|Conversion"></a
+      ><a class="github" href="assets/architecture.svg" target="_blank" rel="noopener" data-l="구조도 ↗|Architecture ↗"></a
+      ><button type="button" class="language" id="lang"></button>
+    </nav>
+    <header class="hero">
+      <div class="wrap">
+        <div class="heroArt" aria-hidden="true">
+          <img fetchpriority="high" src="assets/wave.svg" alt="" width="897" height="440" />
+        </div>
+        <div class="copy">
+          <div class="mono">SPEECH SYNTHESIS &amp; CONVERSION</div>
+          <h1>VSpeech</h1>
+          <p
+            data-l="짧은 녹음으로 새로운 문장을 읽고,&lt;br&gt;같은 말에 다른 목소리를 입혀 보세요.|Read a new sentence in a familiar voice.&lt;br&gt;Or keep the words and change the speaker."
+          ></p>
+          <div class="action">
+            <button class="cta" id="demo"></button
+            ><a href="#vc" class="secondary"
+              ><span data-l="목소리 바꿔 듣기|Compare voices"></span
+              ><svg width="16" height="16" viewBox="0 0 16 16">
+                <path d="M3 4l9 9m0-9v9H3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <noscript
+        >오디오 재생은 JavaScript가 필요합니다. Enable JavaScript to play the audio samples.</noscript
+      >
+      <div id="status" role="alert"></div>
+      <section id="tts" aria-labelledby="tts-title">
+        <div class="title">
+          <span class="number">01</span>
+          <h2 id="tts-title">Text-to-Speech</h2>
+        </div>
+        <p
+          class="desc"
+          data-l="목소리를 고르고 참조 음성과 영어·한국어 합성음을 비교해 보세요.|Compare each reference with English and Korean speech in the same voice."
+        ></p>
+        <div id="speech" class="sheet"></div>
+        <p
+          class="footnote"
+          data-l="화자 번호 옆의 버튼을 누르면 참조 음성, 영어, 한국어 순서로 이어집니다.|Use the button next to a speaker to play the reference, English and Korean in sequence."
+        ></p>
+      </section>
+      <section id="vc" aria-labelledby="vc-title">
+        <div class="title">
+          <span class="number">02</span>
+          <h2 id="vc-title">Voice Conversion</h2>
+        </div>
+        <p
+          class="desc"
+          data-l="같은 행에서 목소리를 바꿔 보세요. 재생하던 위치에서 말의 리듬은 이어지고 음색이 달라집니다.|Switch voices in the same row as you listen. The words and timing stay in place while the voice changes."
+        ></p>
+        <div id="matrix" class="sheet"></div>
+        <p
+          class="footnote"
+          data-l="한 행은 같은 발화입니다. 열을 바꾸면 목표 화자가 달라집니다.|Each row uses one source utterance. Each column is a different target voice."
+        ></p>
+        <h3 data-l="한국어 낭독 · 목소리 8개|Korean narration · 8 voices"></h3>
+        <div id="extras"></div>
+      </section>
+      <div id="dock" hidden role="group">
+        <button id="toggle"></button>
+        <div id="now" aria-live="polite"></div>
+        <input type="range" id="seek" min="0" step="0.01" value="0" /><span
+          id="elapsed"
+          class="duration"
+        ></span
+        ><button id="close">×</button>
+      </div>
+      <footer>
+        <div>
+          <b>VSpeech</b><br /><span
+            data-l="참조 음성은 실제 녹음이며, 합성·변환 예제는 VSpeech가 생성했습니다.|Reference clips are recordings. VSpeech generated the synthesized and converted speech."
+          ></span>
+        </div>
+        <a
+          href="assets/architecture.svg" target="_blank" rel="noopener"
+          data-l="아키텍처 ↗|Architecture ↗"
+        ></a
+        ><a href="#top" data-l="맨 위로 ↑|Back to top ↑"></a>
+      </footer>
+    </main>
+  </body>
+</html>
