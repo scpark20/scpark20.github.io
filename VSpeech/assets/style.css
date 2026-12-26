@@ -96,8 +96,12 @@ nav {
   letter-spacing: -1px;
   margin-right: auto;
 }
+.nav-short {
+  display: none;
+}
 nav > a:not(.brand),
 .language {
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 500;
   color: #c1cada;
@@ -172,13 +176,8 @@ h1 {
   color: #c0cbdc;
   letter-spacing: -0.025em;
 }
-.action {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-top: 28px;
-}
 .cta {
+  margin-top: 28px;
   padding: 0 23px;
   border-radius: 28px;
   background: var(--m);
@@ -191,17 +190,6 @@ h1 {
 .cta:hover {
   background: #a3f9e5;
   transform: translateY(-1px);
-}
-.secondary {
-  color: #d1dae6;
-  font-weight: 500;
-  font-size: 14px;
-  display: inline-flex;
-  gap: 9px;
-  align-items: center;
-}
-.secondary:hover {
-  color: var(--m);
 }
 section {
   padding: 40px 0 54px;
@@ -246,9 +234,6 @@ h3 {
 #status {
   color: var(--o);
   padding: 10px 0;
-}
-.secondary svg {
-  width: 16px;
 }
 .sheet {
   border: 1px solid var(--line);
@@ -754,22 +739,15 @@ body:has(#dock:not([hidden])) {
   .copy {
     width: 100%;
   }
-  .action {
-    gap: 18px;
-    margin-top: 20px;
-  }
   .copy p {
     font-size: 16px;
   }
   .cta {
+    margin-top: 20px;
     font-size: 14px;
     padding: 0 18px;
     height: 45px;
     min-width: 130px;
-  }
-  .secondary {
-    font-size: 13px;
-    gap: 5px;
   }
   .title {
     gap: 10px;
@@ -804,12 +782,6 @@ body:has(#dock:not([hidden])) {
   }
 }
 @media (max-width: 370px) {
-  nav > a:not(.brand) {
-    display: none;
-  }
-  .action {
-    gap: 9px;
-  }
   #matrix .row:not(.head) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -888,6 +860,10 @@ html[lang="en"] .copy p {
   }
 }
 @media (max-width: 520px) {
+  html[lang="en"] .nav-short {
+    display: inline;
+  }
+  html[lang="en"] .nav-long,
   nav .github {
     display: none;
   }
@@ -895,12 +871,6 @@ html[lang="en"] .copy p {
 @media (max-width: 380px) {
   .hero .copy p {
     font-size: 14px;
-  }
-  .secondary {
-    font-size: 12px;
-  }
-  .action {
-    gap: 10px;
   }
   .cta {
     min-width: 118px;

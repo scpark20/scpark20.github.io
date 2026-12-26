@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scpark20.github.io/VSpeech/?lang=ko"><b>▶ VSpeech 듣기</b></a> · <a href="https://scpark20.github.io/VSpeech/?lang=ko#vc">목소리 비교</a> · <a href="#아키텍처">아키텍처</a> · <a href="./README.md">English</a>
+  <a href="https://scpark20.github.io/VSpeech/?lang=ko"><b>청음 페이지 ↗</b></a> · <a href="#아키텍처">아키텍처</a> · <a href="./README.md">English</a>
 </p>
 
 ## 음성 예제

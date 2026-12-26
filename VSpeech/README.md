@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://scpark20.github.io/VSpeech/?lang=en"><b>▶ Listen to VSpeech</b></a> · <a href="https://scpark20.github.io/VSpeech/?lang=en#vc">Compare voices</a> · <a href="#architecture">Architecture</a> · <a href="./README.ko.md">한국어</a>
+  <a href="https://scpark20.github.io/VSpeech/?lang=en"><b>Audio Demo ↗</b></a> · <a href="#architecture">Architecture</a> · <a href="./README.ko.md">한국어</a>
 </p>
 
 ## Audio Examples

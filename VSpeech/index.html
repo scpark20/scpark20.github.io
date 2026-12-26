@@ -7,7 +7,7 @@
     <title>VSpeech — Text-to-Speech &amp; Voice Conversion</title>
     <meta
       name="description"
-      content="Listen to VSpeech synthesize English and Korean in eight voices. Switch speakers mid-sentence to compare voice conversions."
+      content="VSpeech audio demo with English and Korean text-to-speech in eight voices and 44 voice conversion examples."
     />
     <meta property="og:title" content="VSpeech · Text-to-Speech and Voice Conversion" />
     <meta
@@ -16,7 +16,7 @@
     />
     <meta name="theme-color" content="#0c1018" />
     <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=2" />
     <script defer src="assets/samples.js"></script>
     <script defer src="assets/player.js"></script>
   </head>
@@ -34,8 +34,16 @@
           <rect x="116.5" y="61" width="5.4" height="32" rx="2.7" fill="#ffb181" stroke="none" />
           <rect x="124" y="68.5" width="5.4" height="17" rx="2.7" fill="#ffb181" stroke="none" /></svg
         >VSpeech</a
-      ><a href="#tts" data-l="음성 합성|TTS"></a><a href="#vc" data-l="음성 변환|Conversion"></a
-      ><a class="github" href="https://github.com/scpark20/scpark20.github.io/tree/main/VSpeech">GitHub ↗</a
+      >
+      <a href="#tts"
+        ><span class="nav-long" data-l="음성 합성|Text-to-Speech"></span
+        ><span class="nav-short">TTS</span></a
+      >
+      <a href="#vc"
+        ><span class="nav-long" data-l="음성 변환|Voice Conversion"></span
+        ><span class="nav-short">VC</span></a
+      ><a class="github" href="https://github.com/scpark20/scpark20.github.io/tree/main/VSpeech"
+        >GitHub ↗</a
       ><button type="button" class="language" id="lang"></button>
     </nav>
     <header class="hero">
@@ -44,19 +52,12 @@
           <img fetchpriority="high" src="assets/wave.svg" alt="" width="897" height="440" />
         </div>
         <div class="copy">
-          <div class="mono">SPEECH SYNTHESIS &amp; CONVERSION</div>
+          <div class="mono">TEXT-TO-SPEECH &amp; VOICE CONVERSION</div>
           <h1>VSpeech</h1>
           <p
             data-l="짧은 녹음으로 새로운 문장을 읽고,&lt;br&gt;같은 말에 다른 목소리를 입혀 보세요.|Read a new sentence in a familiar voice.&lt;br&gt;Or keep the words and change the speaker."
           ></p>
-          <div class="action">
-            <button class="cta" id="demo"></button
-            ><a href="#vc" class="secondary"
-              ><span data-l="목소리 바꿔 듣기|Compare voices"></span
-              ><svg width="16" height="16" viewBox="0 0 16 16">
-                <path d="M3 4l9 9m0-9v9H3" fill="none" stroke="currentColor" stroke-width="1.6" /></svg
-            ></a>
-          </div>
+          <button class="cta" id="demo" type="button"></button>
         </div>
       </div>
     </header>
@@ -113,7 +114,9 @@
           ></span>
         </div>
         <a
-          href="assets/architecture.svg" target="_blank" rel="noopener"
+          href="assets/architecture.svg"
+          target="_blank"
+          rel="noopener"
           data-l="아키텍처 ↗|Architecture ↗"
         ></a
         ><a href="#top" data-l="맨 위로 ↑|Back to top ↑"></a>
